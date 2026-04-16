@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  injection-detector:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - MODEL_PATH=models/injection_classifier
+    volumes:
+      - ./models:/app/models   # persist trained model weights
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
